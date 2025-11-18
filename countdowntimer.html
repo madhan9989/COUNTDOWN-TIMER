@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown Timer Web App</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #8e2de2, #4a00e0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      width: 90%;
+      max-width: 500px;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      font-size: 32px;
+      color: #fff;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      text-align: left;
+      font-weight: 500;
+    }
+
+    input[type="date"],
+    input[type="time"] {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #ff9800;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e68900;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-top: 30px;
+      gap: 15px;
+    }
+
+    .time-box {
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 15px 20px;
+      border-radius: 12px;
+      min-width: 100px;
+    }
+
+    .time-box span {
+      font-size: 30px;
+      font-weight: bold;
+      display: block;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffeb3b;
+    }
+
+    @media screen and (max-width: 500px) {
+      h1 {
+        font-size: 26px;
+      }
+      .countdown {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Countdown Timer</h1>
+
+    <label for="dateInput">Select Date:</label>
+    <input type="date" id="dateInput">
+
+    <label for="timeInput">Select Time:</label>
+    <input type="time" id="timeInput">
+
+    <button onclick="startCountdown()">Start Countdown</button>
+
+    <div class="countdown" id="countdownDisplay" style="display: none;">
+      <div class="time-box"><span id="days">--</span>Days</div>
+      <div class="time-box"><span id="hours">--</span>Hours</div>
+      <div class="time-box"><span id="minutes">--</span>Minutes</div>
+      <div class="time-box"><span id="seconds">--</span>Seconds</div>
+    </div>
+
+    <div class="message" id="endMessage"></div>
+  </div>
+
+  <script>
+    let countdownInterval;
+
+    function startCountdown() {
+      clearInterval(countdownInterval);
+
+      const dateInput = document.getElementById('dateInput').value;
+      const timeInput = document.getElementById('timeInput').value;
+      const display = document.getElementById('countdownDisplay');
+      const message = document.getElementById('endMessage');
+
+      if (!dateInput || !timeInput) {
+        alert("⚠️ Please enter both date and time to start countdown.");
+        return;
+      }
+
+      const target = new Date(`${dateInput}T${timeInput}:00`).getTime();
+
+      countdownInterval = setInterval(() => {
+        const now = new Date().getTime();
+        const difference = target - now;
+
+        if (difference <= 0) {
+          clearInterval(countdownInterval);
+          display.style.display = 'none';
+          message.textContent = "🎉 Time's up! Countdown finished.";
+          return;
+        }
+
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+        document.getElementById('days').textContent = days;
+        document.getElementById('hours').textContent = hours;
+        document.getElementById('minutes').textContent = minutes;
+        document.getElementById('seconds').textContent = seconds;
+
+        display.style.display = 'flex';
+        message.textContent = '';
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
